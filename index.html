@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>הדשבורד של שטובי-דובי</title>
+<meta name="claude:search" content="לוח מעקב צבעוני בעברית על כמה אנשים עוקבים אחרי שירי הילדים של שטובי-דובי ביוטיוב, באינסטגרם, בפייסבוק ובטיקטוק. מציג מספרי עוקבים וצפיות, פס התקדמות ליעד ופרסים קטנים כשמגיעים אליו. עיצוב שמח ומשחקי, מתאים לילדים.">
+<style>
+:root{--bg:#fff7e6;--ink:#2b2350;--card:#fff;--yt:#ff4d4d;--ig:#c13584;--fb:#2f6fed;--tt:#12b5b0;--gold:#ffb800;--mute:#6b6590}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1c1838;--ink:#fff4d6;--card:#2a2552;--mute:#b9b3e0}}
+:root[data-theme="dark"]{--bg:#1c1838;--ink:#fff4d6;--card:#2a2552;--mute:#b9b3e0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Rubik","Heebo",system-ui,sans-serif;padding:20px 16px 40px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;800&display=swap">
+</head>
+<body>
+<style>
+.wrap{max-width:720px;margin:0 auto}
+.hero{background:linear-gradient(135deg,#ffb800,#ff6fa5 60%,#7b5cff);color:#fff;border-radius:28px;padding:28px 20px;text-align:center;box-shadow:0 8px 0 rgba(43,35,80,.15)}
+.hero h1{margin:0 0 6px;font-size:clamp(26px,7vw,38px);font-weight:800;text-wrap:balance}
+.hero .big{font-size:clamp(56px,18vw,96px);font-weight:800;line-height:1;margin:8px 0;font-variant-numeric:tabular-nums}
+.hero p{margin:0;font-size:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:20px}
+.card{background:var(--card);border-radius:24px;padding:18px;border-top:10px solid var(--c);box-shadow:0 6px 0 rgba(43,35,80,.1)}
+.card h2{margin:0 0 8px;font-size:22px;font-weight:800;color:var(--c)}
+.nums{display:flex;gap:20px;margin-bottom:12px}
+.nums div{font-size:14px;color:var(--mute)}
+.nums b{display:block;font-size:34px;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.1}
+.bar{height:18px;background:rgba(127,127,160,.2);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--c);border-radius:99px;transition:width .8s}
+.goal{font-size:14px;margin-top:6px;color:var(--mute)}
+.badge{display:inline-block;margin-top:8px;background:var(--gold);color:#2b2350;font-weight:800;border-radius:99px;padding:4px 12px;font-size:14px}
+.foot{text-align:center;margin-top:22px;color:var(--mute);font-size:14px}
+</style>
+<div class="wrap">
+  <section class="hero">
+    <h1>🎵 שטובי-דובי</h1>
+    <div>כמה אנשים כבר אוהבים את השירים שלנו?</div>
+    <div class="big" id="total">0</div>
+    <p>עוקבים בכל הערוצים יחד 🚀</p>
+  </section>
+  <section class="grid" id="grid"></section>
+  <p class="foot" id="foot"></p>
+</div>
+<script>
+// עדכון אוטומטי: מחליפים רק את השורה הזאת
+const SNAP={at:"2026-12-09",ch:{youtube:{f:9,v:61},instagram:{f:2,v:null},facebook:{f:0,v:null},tiktok:{f:null,v:null}}};
+const CH=[
+ {k:"youtube",n:"▶️ יוטיוב",c:"var(--yt)",g:50},
+ {k:"instagram",n:"📸 אינסטגרם",c:"var(--ig)",g:50},
+ {k:"facebook",n:"👍 פייסבוק",c:"var(--fb)",g:30},
+ {k:"tiktok",n:"🎶 טיקטוק",c:"var(--tt)",g:50}
+];
+const nf=x=>x==null?"–":x.toLocaleString("he-IL");
+let total=0,html="";
+for(const c of CH){
+  const d=SNAP.ch[c.k]||{};
+  const f=d.f==null?0:d.f; total+=f;
+  const pct=Math.min(100,Math.round(f/c.g*100));
+  html+=`<article class="card" style="--c:${c.c}"><h2>${c.n}</h2>
+  <div class="nums"><div><b>${nf(d.f)}</b>עוקבים</div><div><b>${nf(d.v)}</b>צפיות</div></div>
+  <div class="bar"><i data-w="${pct}"></i></div>
+  <div class="goal">היעד שלנו: ${c.g} עוקבים</div>
+  ${f>=c.g?'<span class="badge">🏆 הגענו ליעד!</span>':''}</article>`;
+}
+document.getElementById("grid").innerHTML=html;
+document.getElementById("total").textContent=total.toLocaleString("he-IL");
+document.getElementById("foot").textContent="עודכן ב-"+SNAP.at.split("-").reverse().join(".");
+requestAnimationFrame(()=>document.querySelectorAll(".bar i").forEach(e=>e.style.width=e.dataset.w+"%"));
+</script>
+</body>
+</html>
